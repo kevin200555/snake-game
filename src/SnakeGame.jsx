@@ -6,7 +6,7 @@ function SnakeGame() {
     const foodColor = "red";
     const unitSize = 25;
     const tickSpeed = 75;
-    
+
     // Variables for the canvas
     const gameBoardRef = useRef(null);
     const gameWidthRef = useRef(null);
@@ -34,7 +34,7 @@ function SnakeGame() {
     const foodXRef = useRef(0);
     const foodYRef = useRef(0);
 
-    
+
 
     //Starts the game as soon as the app loads
     useEffect(() => {
@@ -55,6 +55,7 @@ function SnakeGame() {
     }, []);
 
     function gameStart() {
+        if (runningRef.current) return;
         runningRef.current = true;
         setScore(0);
         createFood();
@@ -63,23 +64,26 @@ function SnakeGame() {
         nextTick();
     }
 
-    function nextTick() {
-        //console.log(snakeRef.current[0].x);
-        if (runningRef.current) {
+    function sleep(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function nextTick() {
+
+        while (runningRef.current) {
+            console.log(snakeRef.current[0].x);
             directionChangedRef.current = false;
 
-            setTimeout(() => {
-                clearBoard();
-                moveSnake();
-                drawFood();
-                drawSnake();
-                checkGameOver();
-                nextTick();
-            }, tickSpeed);
+            clearBoard();
+            moveSnake();
+            drawFood();
+            drawSnake();
+            checkGameOver();
+            // nextTick();
+            await sleep(tickSpeed);
 
-        } else {
-            displayGameOver();
         }
+        displayGameOver();
     }
 
     //changes direction of movement for the snake
@@ -155,7 +159,7 @@ function SnakeGame() {
 
     // SNAKE RELATED FUNCTIONS -------------
     function moveSnake() {
-        const head = { x: snakeRef.current[0].x + xVelocityRef.current / 2, y: snakeRef.current[0].y + yVelocityRef.current / 2 };
+        const head = { x: snakeRef.current[0].x + xVelocityRef.current, y: snakeRef.current[0].y + yVelocityRef.current };
 
         snakeRef.current.unshift(head);
         //check if food eaten
@@ -216,19 +220,19 @@ function SnakeGame() {
     }
     //Resets the game with the original default values
     function handleReset() {
-        setScore(0);
-        xVelocityRef.current = unitSize;
-        yVelocityRef.current = 0;
-
-        snakeRef.current = [
-            { x: unitSize * 4, y: 0 },
-            { x: unitSize * 3, y: 0 },
-            { x: unitSize * 2, y: 0 },
-            { x: unitSize * 1, y: 0 },
-            { x: 0, y: 0 },
-        ];
-
-        gameStart();
+        runningRef.current = false; // Stop previous loop
+        setTimeout(() => {
+            xVelocityRef.current = unitSize;
+            yVelocityRef.current = 0;
+            snakeRef.current = [
+                { x: unitSize * 4, y: 0 },
+                { x: unitSize * 3, y: 0 },
+                { x: unitSize * 2, y: 0 },
+                { x: unitSize * 1, y: 0 },
+                { x: 0, y: 0 },
+            ];
+            gameStart();
+        }, tickSpeed);
 
     }
     return (
