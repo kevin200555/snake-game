@@ -1,5 +1,12 @@
 import React, { useState, useRef, useEffect } from "react";
 function SnakeGame() {
+    // Constant variables, used for drawing and game speed and size
+    const boardBackground = "white";
+    const snakeColor = "green";
+    const foodColor = "red";
+    const unitSize = 25;
+    const tickSpeed = 75;
+    
     // Variables for the canvas
     const gameBoardRef = useRef(null);
     const gameWidthRef = useRef(null);
@@ -27,12 +34,7 @@ function SnakeGame() {
     const foodXRef = useRef(0);
     const foodYRef = useRef(0);
 
-    // Constant variables, used for drawing and game speed and size
-    const boardBackground = "white";
-    const snakeColor = "green";
-    const foodColor = "red";
-    const unitSize = 25;
-    const tickSpeed = 75;
+    
 
     //Starts the game as soon as the app loads
     useEffect(() => {
