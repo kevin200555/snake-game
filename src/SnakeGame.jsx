@@ -1,20 +1,20 @@
 import React, { useState, useRef, useEffect } from "react";
 function SnakeGame() {
+    // Variables for the canvas
     const gameBoardRef = useRef(null);
-    const [score, setScore] = useState(0);
-    const resetBtnRef = useRef(null);
-    const directionChangedRef = useRef(false);
-
-    const ctxRef = useRef(null);
-    const runningRef = useRef(false);
     const gameWidthRef = useRef(null);
     const gameHeightRef = useRef(null);
-    const boardBackground = "white";
-    const snakeColor = "green";
-    const foodColor = "red";
-    const unitSize = 25;
-    const tickSpeed = 75;
+    const ctxRef = useRef(null);
 
+    // Variabes used to update html elements
+    const [score, setScore] = useState(0);
+    const resetBtnRef = useRef(null);
+
+    // Varibe used for keyPresses
+    const directionChangedRef = useRef(false);
+
+    //Variables for gameState
+    const runningRef = useRef(false);
     const xVelocityRef = useRef(unitSize);
     const yVelocityRef = useRef(0);
     const snakeRef = useRef([
@@ -24,11 +24,17 @@ function SnakeGame() {
         { x: unitSize * 1, y: 0 },
         { x: 0, y: 0 },
     ]);
-
     const foodXRef = useRef(0);
     const foodYRef = useRef(0);
 
+    // Constant variables, used for drawing and game speed and size
+    const boardBackground = "white";
+    const snakeColor = "green";
+    const foodColor = "red";
+    const unitSize = 25;
+    const tickSpeed = 75;
 
+    //Starts the game as soon as the app loads
     useEffect(() => {
         if (!gameBoardRef.current) return;
         const canvas = gameBoardRef.current;
@@ -92,6 +98,7 @@ function SnakeGame() {
         const goingLEFT = xVelocityRef.current == -unitSize;
 
         switch (true) {
+            //makes sure that the snake can't go left if the snake is already moving right for all directions
             case keyPressed == LEFT && !goingRIGHT:
                 xVelocityRef.current = -unitSize;
                 yVelocityRef.current = 0;
@@ -138,6 +145,7 @@ function SnakeGame() {
         }
     }
 
+    //draws food
     function drawFood() {
         ctxRef.current.fillStyle = foodColor;
         ctxRef.current.fillRect(foodXRef.current, foodYRef.current, unitSize, unitSize);
@@ -173,6 +181,7 @@ function SnakeGame() {
 
     // GAMESTATE RELATED FUNCTIONS ----------------
     function displayGameOver() {
+        //displays text on canvas
         ctxRef.current.font = "50px MV Boli";
         ctxRef.current.fillStyle = "black";
         ctxRef.current.textAlign = "center";
@@ -180,6 +189,7 @@ function SnakeGame() {
         runningRef.current = false;
     }
     function checkGameOver() {
+        // checks for wall collisions
         switch (true) {
             case snakeRef.current[0].x < 0:
                 runningRef.current = false;
@@ -194,6 +204,7 @@ function SnakeGame() {
                 runningRef.current = false;
                 break;
         }
+        //checks for body collisions by checking head of snake against all its body parts
         for (let i = 1; i < snakeRef.current.length; i++) {
             if (snakeRef.current[i].x == snakeRef.current[0].x && snakeRef.current[i].y == snakeRef.current[0].y) {
                 runningRef.current = false;
@@ -201,7 +212,7 @@ function SnakeGame() {
             }
         }
     }
-
+    //Resets the game with the original default values
     function handleReset() {
         setScore(0);
         xVelocityRef.current = unitSize;
