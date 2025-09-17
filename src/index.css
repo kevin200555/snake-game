@@ -1,5 +1,6 @@
 body{
    overflow: hidden;
+   background-color: #242429;
 }
 #gameContainer {
   text-align: center;
@@ -10,10 +11,12 @@ body{
 #scoreText {
   font-family: "Permanent Marker", cursive;
   font-size: 50px;
+  color: white;
 }
 
 #playerText {
   font-family: "Permanent Marker", cursive;
+  color: white;
 }
 
 #resetBtn {
@@ -21,13 +24,15 @@ body{
   font-size: 22px;
   width: 100px;
   height: 50px;
-  border: 4px solid;
+  border: none;
   border-radius: 15px;
+  color: white;
   cursor: pointer;
-  background-color: hsl(0, 0%, 80%);
+  margin: 0;
+  background-color: hwb(230 47% 20%);
 }
 
 #resetBtn:hover {
-  background-color: hsl(0, 0%, 60%);
+  background-color: hwb(230 47% 40%);
 }
 

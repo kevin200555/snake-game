@@ -71,9 +71,7 @@ function SnakeGame() {
     async function nextTick() {
 
         while (runningRef.current) {
-            console.log(snakeRef.current[0].x);
             directionChangedRef.current = false;
-
             clearBoard();
             moveSnake();
             drawFood();
@@ -165,7 +163,6 @@ function SnakeGame() {
         //check if food eaten
         if (snakeRef.current[0].x == foodXRef.current && snakeRef.current[0].y == foodYRef.current) {
             setScore(prevScore => prevScore + 1);
-            console.log("food eation");
             createFood();
         } else {
             snakeRef.current.pop();
